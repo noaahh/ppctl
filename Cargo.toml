@@ -1,0 +1,22 @@
+[package]
+name = "ppctl"
+version = "0.1.0"
+edition = "2021"
+description = "CLI for reading and editing Portfolio Performance XML files"
+license = "MIT"
+repository = "https://github.com/noaahh/ppctl"
+readme = "README.md"
+keywords = ["portfolio-performance", "finance", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+quick-xml = "0.37"
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+lto = true
